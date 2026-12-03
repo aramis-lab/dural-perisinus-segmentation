@@ -5,7 +5,7 @@ import click
 import pandas as pd
 from clinicadl.data.dataloader import DataLoader
 from clinicadl.data.datasets import BidsDataset
-from clinicadl.io.bids import BidsFileType
+from clinicadl.io.bids import Bids, BidsFileType
 from clinicadl.metrics import MetricsHandler
 from joblib import Parallel, delayed
 from tqdm import tqdm
@@ -155,7 +155,7 @@ def compute_inter_rater(
 
 
 def _compute_metrics_and_volumes(
-    bids: Path,
+    bids_path: Path,
     mask_rater_1: BidsFileType,
     mask_rater_2: BidsFileType,
     metrics: MetricsHandler,
@@ -165,10 +165,14 @@ def _compute_metrics_and_volumes(
     rater2_name: str,
     suffix: Optional[str] = None,
 ):
+    bids = Bids(bids_path)
+
+    intersect = bids.get_participants_sessions_with(mask_rater_1).intersection(bids.get_participants_sessions_with(mask_rater_2))
     bids_dataset = BidsDataset(
-        bids,
+        bids_path,
         file_type=mask_rater_1,
         masks={"other_rater": mask_rater_2},
+        data=pd.DataFrame.from_records(list(intersect), columns=["participant_id", "session_id"])
     )
 
     bids_dataset.sanity_check(spatial_checks=["spacing", "shape"])
@@ -213,16 +217,16 @@ def _compute_metrics_and_volumes(
     volumes_rater2.aggregate()
 
     volumes_rater1.save(
-        path=bids / f"rater-{rater1_name}_volumes{suffix or ''}.tsv",
-        details_path=bids / f"rater-{rater1_name}_volumes{suffix or ''}Details.tsv",
+        path=bids_path / f"rater-{rater1_name}_volumes{suffix or ''}.tsv",
+        details_path=bids_path / f"rater-{rater1_name}_volumes{suffix or ''}Details.tsv",
     )
     volumes_rater2.save(
-        path=bids / f"rater-{rater2_name}_volumes{suffix or ''}.tsv",
-        details_path=bids / f"rater-{rater2_name}_volumes{suffix or ''}Details.tsv",
+        path=bids_path / f"rater-{rater2_name}_volumes{suffix or ''}.tsv",
+        details_path=bids_path / f"rater-{rater2_name}_volumes{suffix or ''}Details.tsv",
     )
     metrics.save(
-        path=bids
+        path=bids_path
         / f"rater1-{rater1_name}_rater2-{rater2_name}_interrater{suffix or ''}.tsv",
-        details_path=bids
+        details_path=bids_path
         / f"rater1-{rater1_name}_rater2-{rater2_name}_interrater{suffix or ''}Details.tsv",
     )
