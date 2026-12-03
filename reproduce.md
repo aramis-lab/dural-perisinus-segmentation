@@ -68,18 +68,19 @@ pixi run -e training nnUNetv2_predict -i $nnUNet_raw/Dataset001_dante_yale/image
 11. Convert nnUNet's predictions to a BIDS with `dural-perisinus-seg nnunet-outputs-to-bids`:
 ```bash
 pixi run dural-perisinus-seg nnunet-outputs-to-bids $nnUNet_results/Dataset001_dante_yale/nnUNetTrainer_100epochs__nnUNetPlans__3d_fullres/predictionsTs 1
+pixi run dural-perisinus-seg nnunet-outputs-to-bids $nnUNet_results/Dataset000_dante/nnUNetTrainer_100epochs__nnUNetPlans__3d_fullres/predictionsTs/Dataset001_dante_yale 1 --bids_output_name bids_pred_yale
 ```
 
 12. Compute the evaluation metrics with `dural-perisinus-seg evaluate`. E.g.:
 ```bash
-pixi run dural-perisinus-seg evaluate $nnUNet_results/Dataset001_dante_yale/nnUNetTrainer_100epochs__nnUNetPlans__3d_fullres/bids_pred data/bids '{"suffix": "mask", "with_entities": {"desc": "DD", "label": "lymph"}, "data_type": "anat"}' '{"suffix": "mask", "with_entities": {"desc": "FL", "label": "lymph"}, "data_type": "anat"}' '{"suffix": "mask", "with_entities": {"desc": "LM", "label": "lymph"}, "data_type": "anat"}'
+pixi run dural-perisinus-seg evaluate $nnUNet_results/Dataset001_dante_yale/nnUNetTrainer_100epochs__nnUNetPlans__3d_fullres/bids_pred data/bids_yale '{"suffix": "mask", "with_entities": {"desc": "DD", "label": "lymph"}, "data_type": "anat"}' '{"suffix": "mask", "with_entities": {"desc": "FL", "label": "lymph"}, "data_type": "anat"}' '{"suffix": "mask", "with_entities": {"desc": "LM", "label": "lymph"}, "data_type": "anat"}'
 ```
 
 13. Compute the inter-rater agreement with `dural-perisinus-seg compute-inter-rater`. E.g.:
 ```bash
-pixi run dural-perisinus-seg compute-inter-rater data/bids '{"suffix": "mask", "with_entities": {"desc": "FL", "label": "lymph"}, "data_type": "anat"}' '{"suffix": "mask", "with_entities": {"desc": "DD", "label": "lymph"}, "data_type": "anat"}' --rater1_name FL --rater2_name DD
-pixi run dural-perisinus-seg compute-inter-rater data/bids '{"suffix": "mask", "with_entities": {"desc": "LM", "label": "lymph"}, "data_type": "anat"}' '{"suffix": "mask", "with_entities": {"desc": "DD", "label": "lymph"}, "data_type": "anat"}' --rater1_name LM --rater2_name DD
-pixi run dural-perisinus-seg compute-inter-rater data/bids '{"suffix": "mask", "with_entities": {"desc": "FL", "label": "lymph"}, "data_type": "anat"}' '{"suffix": "mask", "with_entities": {"desc": "LM", "label": "lymph"}, "data_type": "anat"}' --rater1_name FL --rater2_name LM
+pixi run dural-perisinus-seg compute-inter-rater data/bids_yale '{"suffix": "mask", "with_entities": {"desc": "FL", "label": "lymph"}, "data_type": "anat"}' '{"suffix": "mask", "with_entities": {"desc": "DD", "label": "lymph"}, "data_type": "anat"}' --rater1_name FL --rater2_name DD
+pixi run dural-perisinus-seg compute-inter-rater data/bids_yale '{"suffix": "mask", "with_entities": {"desc": "LM", "label": "lymph"}, "data_type": "anat"}' '{"suffix": "mask", "with_entities": {"desc": "DD", "label": "lymph"}, "data_type": "anat"}' --rater1_name LM --rater2_name DD
+pixi run dural-perisinus-seg compute-inter-rater data/bids_yale '{"suffix": "mask", "with_entities": {"desc": "FL", "label": "lymph"}, "data_type": "anat"}' '{"suffix": "mask", "with_entities": {"desc": "LM", "label": "lymph"}, "data_type": "anat"}' --rater1_name FL --rater2_name LM
 ```
 
 14. Plot the results using `plot/segmentation.py` (Figure 5), `plot/volumes_scatter.py` (6a), `plot/volumes_blandaltman.py` (6b) and `plot/per_region.py` (S4).
