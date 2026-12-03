@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from shutil import copyfile
 from unittest.mock import MagicMock
 
 import click
@@ -271,10 +270,7 @@ def nnunet_outputs_to_bids(
         participant = ids[id_]
         dest_dir = bids_output / f"{participant}" / "ses-M000" / "anat"
         dest_dir.mkdir(exist_ok=True, parents=True)
-        copyfile(
-            pred,
-            dest_dir / f"{participant}_ses-M000_dseg.nii.gz",
-        )
+        (dest_dir / f"{participant}_ses-M000_dseg.nii.gz").symlink_to(pred)
 
     with open(bids_output / "dataset_description.json", "w") as f:
         json.dump(
