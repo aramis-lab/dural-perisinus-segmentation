@@ -165,10 +165,12 @@ def _compute_metrics_and_volumes(
         volumes.init_metrics()
         volumes.reset(reset_df=True)
 
+    participants = Bids(bids_input).get_participants_sessions_with(gt_mask).intersection(Bids(bids_output).get_all_participants_sessions())
     bids = BidsDataset(
         bids_output,
         file_type=BidsFileType(data_type="anat", suffix="dseg"),
         masks={gt_mask_key: (Bids(bids_input), gt_mask)},
+        data=pd.DataFrame.from_records(list(participants), columns=["participant_id", "session_id"]),
         transforms=transforms,
     )
     bids.sanity_check(spatial_checks=["spacing", "shape"])
