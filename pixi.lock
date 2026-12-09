@@ -135,7 +135,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2025c-hc9c84f9_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/wcwidth-0.8.2-pyhd8ed1ab_0.conda
       - pypi: ./
-      - pypi: git+https://github.com/aramis-lab/nnUNet.git?rev=bfa29484a10f0089b7ea7167088be36729d5da1e#bfa29484a10f0089b7ea7167088be36729d5da1e
+      - pypi: git+https://github.com/aramis-lab/nnUNet.git?rev=88885ce21025baadf458fcd79e2e6d8e2a780f3d#88885ce21025baadf458fcd79e2e6d8e2a780f3d
       - pypi: https://files.pythonhosted.org/packages/03/41/ed5517a107628f6f7f3a1f46f19de3aca979bd1fc95861cb56ce0e4bcc02/msgpack-1.2.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/09/7d/af933f0f6e0767995b4e2d705a0665e454d1c19402aa7e895de3951ebb04/scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
@@ -299,7 +299,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/tornado-6.5.7-py311hc949640_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zeromq-4.3.5-h10816f8_11.conda
       - pypi: ./
-      - pypi: git+https://github.com/aramis-lab/nnUNet.git?rev=bfa29484a10f0089b7ea7167088be36729d5da1e#bfa29484a10f0089b7ea7167088be36729d5da1e
+      - pypi: git+https://github.com/aramis-lab/nnUNet.git?rev=88885ce21025baadf458fcd79e2e6d8e2a780f3d#88885ce21025baadf458fcd79e2e6d8e2a780f3d
       - pypi: https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/0a/aa/510dc933d87767584abfe03efa445889996c70c2990f6f87c3ebaa0a18c5/kiwisolver-1.5.0-cp311-cp311-macosx_11_0_arm64.whl
       - pypi: https://files.pythonhosted.org/packages/0d/44/c4b0b6095fef4dc9c420e041799591e3b63e9619e3044f7f4f6c21c0ab24/contourpy-1.3.3-cp311-cp311-macosx_11_0_arm64.whl
@@ -473,7 +473,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2025c-hc9c84f9_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/wcwidth-0.8.2-pyhd8ed1ab_0.conda
       - pypi: ./
-      - pypi: git+https://github.com/aramis-lab/nnUNet.git?rev=bfa29484a10f0089b7ea7167088be36729d5da1e#bfa29484a10f0089b7ea7167088be36729d5da1e
+      - pypi: git+https://github.com/aramis-lab/nnUNet.git?rev=88885ce21025baadf458fcd79e2e6d8e2a780f3d#88885ce21025baadf458fcd79e2e6d8e2a780f3d
       - pypi: https://files.pythonhosted.org/packages/03/41/ed5517a107628f6f7f3a1f46f19de3aca979bd1fc95861cb56ce0e4bcc02/msgpack-1.2.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/09/7d/af933f0f6e0767995b4e2d705a0665e454d1c19402aa7e895de3951ebb04/scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
@@ -632,7 +632,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/vcomp14-14.51.36231-h1b9f54f_39.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/zeromq-4.3.5-h3a581c9_11.conda
       - pypi: ./
-      - pypi: git+https://github.com/aramis-lab/nnUNet.git?rev=bfa29484a10f0089b7ea7167088be36729d5da1e#bfa29484a10f0089b7ea7167088be36729d5da1e
+      - pypi: git+https://github.com/aramis-lab/nnUNet.git?rev=88885ce21025baadf458fcd79e2e6d8e2a780f3d#88885ce21025baadf458fcd79e2e6d8e2a780f3d
       - pypi: https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/08/60/defa5e69641db890a63be281f41345f4c33b157824eaf0b9fad3e08b0dcb/fonttools-4.63.0-cp311-cp311-win_amd64.whl
       - pypi: https://files.pythonhosted.org/packages/10/bd/c038d7cc38edc1aa5bf91ab8068b63d4308c66c4c8bb3cbba7dfbc049f9c/pyparsing-3.3.2-py3-none-any.whl
@@ -791,7 +791,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/vcomp14-14.51.36231-h1b9f54f_39.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/zeromq-4.3.5-h3a581c9_11.conda
       - pypi: ./
-      - pypi: git+https://github.com/aramis-lab/nnUNet.git?rev=bfa29484a10f0089b7ea7167088be36729d5da1e#bfa29484a10f0089b7ea7167088be36729d5da1e
+      - pypi: git+https://github.com/aramis-lab/nnUNet.git?rev=88885ce21025baadf458fcd79e2e6d8e2a780f3d#88885ce21025baadf458fcd79e2e6d8e2a780f3d
       - pypi: https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/08/60/defa5e69641db890a63be281f41345f4c33b157824eaf0b9fad3e08b0dcb/fonttools-4.63.0-cp311-cp311-win_amd64.whl
       - pypi: https://files.pythonhosted.org/packages/10/bd/c038d7cc38edc1aa5bf91ab8068b63d4308c66c4c8bb3cbba7dfbc049f9c/pyparsing-3.3.2-py3-none-any.whl
@@ -897,7 +897,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/click-8.4.2-pyhc90fa1f_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2025c-hc9c84f9_1.conda
       - pypi: ./
-      - pypi: git+https://github.com/aramis-lab/nnUNet.git?rev=bfa29484a10f0089b7ea7167088be36729d5da1e#bfa29484a10f0089b7ea7167088be36729d5da1e
+      - pypi: git+https://github.com/aramis-lab/nnUNet.git?rev=88885ce21025baadf458fcd79e2e6d8e2a780f3d#88885ce21025baadf458fcd79e2e6d8e2a780f3d
       - pypi: https://files.pythonhosted.org/packages/02/03/74fe2a4cb3817d94d86402f2506554130a2f01414e299b5a843e5a8a957f/numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/03/41/ed5517a107628f6f7f3a1f46f19de3aca979bd1fc95861cb56ce0e4bcc02/msgpack-1.2.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl
@@ -1010,7 +1010,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/vc14_runtime-14.51.36231-h1b9f54f_39.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/vcomp14-14.51.36231-h1b9f54f_39.conda
       - pypi: ./
-      - pypi: git+https://github.com/aramis-lab/nnUNet.git?rev=bfa29484a10f0089b7ea7167088be36729d5da1e#bfa29484a10f0089b7ea7167088be36729d5da1e
+      - pypi: git+https://github.com/aramis-lab/nnUNet.git?rev=88885ce21025baadf458fcd79e2e6d8e2a780f3d#88885ce21025baadf458fcd79e2e6d8e2a780f3d
       - pypi: https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/04/99/146fa0a4ef8f182ac2968255c45b3d22e735a224a88314f583d8f6e9181b/simpleitk-2.5.8-cp311-abi3-win_amd64.whl
       - pypi: https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl
@@ -4255,9 +4255,9 @@ packages:
 - pypi: ./
   name: dural-perisinus-segmentation
   requires_dist:
-  - nnunetv2 @ git+https://github.com/aramis-lab/nnUNet.git@bfa29484a10f0089b7ea7167088be36729d5da1e
+  - nnunetv2 @ git+https://github.com/aramis-lab/nnUNet.git@88885ce21025baadf458fcd79e2e6d8e2a780f3d
   requires_python: '>=3.11'
-- pypi: git+https://github.com/aramis-lab/nnUNet.git?rev=bfa29484a10f0089b7ea7167088be36729d5da1e#bfa29484a10f0089b7ea7167088be36729d5da1e
+- pypi: git+https://github.com/aramis-lab/nnUNet.git?rev=88885ce21025baadf458fcd79e2e6d8e2a780f3d#88885ce21025baadf458fcd79e2e6d8e2a780f3d
   name: nnunetv2
   version: 2.6.2
   requires_dist:
