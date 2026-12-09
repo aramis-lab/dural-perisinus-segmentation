@@ -54,3 +54,5 @@ default = ["cpu", "analysis"]
 analysis = ["clinicadl==2.0"]
 gpu = ["torch==2.8.0"]
 
+[tool.hatch.metadata]
+allow-direct-references = true
