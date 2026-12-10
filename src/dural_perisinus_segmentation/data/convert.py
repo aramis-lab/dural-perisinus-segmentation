@@ -256,7 +256,7 @@ def nnunet_outputs_to_bids(
     Example:\n
         dural-perisinus-seg nnunet-outputs-to-bids data/nnUNet_results/Dataset000_dante/nnUNetTrainer_1epoch__nnUNetPlans__3d_fullres/predictionsTs 0
     """
-    bids_output = output_dir.parent / bids_output_name
+    bids_output = output_dir / bids_output_name
 
     for dataset in nnunet_raw_data_dir.glob("Dataset*"):
         id_ = int(dataset.name.split("_")[0].replace("Dataset", ""))
