@@ -12,6 +12,7 @@ from matplotlib.legend_handler import HandlerTuple
 from matplotlib.lines import Line2D
 from matplotlib.ticker import MultipleLocator
 from scipy.stats import bootstrap, pearsonr, ttest_ind, ttest_rel
+from seaborn.palettes import _ColorPalette
 
 from ..stat.conf import compute_t_conf
 from ..stat.pvalues import pval_to_stars
@@ -830,6 +831,8 @@ def _boxplot(
     legend_loc: Optional[str],
     bbox_to_anchor: tuple[float, float],
     point_size: float,
+    palette: _ColorPalette = PALETTE,
+    **kwargs,
 ) -> Axes:
     """
     A boxplot with seaborn.
@@ -848,7 +851,7 @@ def _boxplot(
         ax=ax,
         showmeans=True,
         boxprops={"alpha": 0.4},
-        palette=PALETTE,
+        palette=palette,
         meanprops={
             "marker": "o",
             "markerfacecolor": "black",
@@ -858,6 +861,7 @@ def _boxplot(
         flierprops={
             "markersize": point_size,
         },
+        **kwargs,
     )
     ax.legend(loc=legend_loc, title=None, bbox_to_anchor=bbox_to_anchor)
 
@@ -876,6 +880,8 @@ def _swarmplot(
     bbox_to_anchor: tuple[float, float],
     point_border: Optional[float],
     point_size: float,
+    palette: _ColorPalette = PALETTE,
+    **kwargs,
 ):
     """
     Swarmplot with seaborn to add points to a boxplot.
@@ -891,10 +897,11 @@ def _swarmplot(
         hue_order=hue_order,
         ax=ax,
         alpha=0.8,
-        palette=PALETTE,
+        palette=palette,
         dodge=(hue is not None),
         linewidth=point_border,
         size=point_size,
+        **kwargs,
     )
     if hue is not None:
         handles, labels = ax.get_legend_handles_labels()
@@ -986,7 +993,7 @@ def _plot_p_values(
             )
 
             _, p = mode.get_test()(vals1, vals2)
-            print(f"{variable_order[i]} vs {variable_order[j]}: ", p)
+            print(f"{variable_order[i]} vs {variable_order[j]} {x}: ", p)
 
             _draw_bar(
                 ax,
@@ -1009,7 +1016,7 @@ def _plot_p_values(
                 vals2 = sub[sub[hue] == hue_order[hj]][y].values
 
                 _, p = mode.get_test()(vals1, vals2)
-                print(f"{hue_order[hi]} vs {hue_order[hj]}: ", p)
+                print(f"{hue_order[hi]} vs {hue_order[hj]} {x_value}: ", p)
 
                 _draw_bar(
                     ax,
