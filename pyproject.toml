@@ -5,7 +5,7 @@ authors = [
 name = "dural-perisinus-segmentation"
 requires-python = ">= 3.11"
 version = "0.1.0"
-dependencies = ["nnunetv2 @ git+https://github.com/aramis-lab/nnUNet.git@e9e98fd652ff9d399f299edc272fa92786d12531"]
+dependencies = ["nnunetv2 @ git+https://github.com/aramis-lab/nnUNet.git@bc51a0efe7056b2570757ac074b729837fc9a012"]
 
 [build-system]
 build-backend = "hatchling.build"
